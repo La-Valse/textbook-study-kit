@@ -1,0 +1,21 @@
+{
+  "name": "textbook-study-kit",
+  "displayName": "Textbook Study Kit",
+  "version": "1.0.0",
+  "description": "Turn a math-heavy textbook you own into a self-study set: Korean LaTeX lecture notes, dense English slides, merged PDFs with bookmarks, and an orientation-style study guide.",
+  "author": {
+    "name": "La-Valse",
+    "url": "https://github.com/La-Valse"
+  },
+  "repository": "https://github.com/La-Valse/textbook-study-kit",
+  "license": "MIT",
+  "keywords": [
+    "textbook",
+    "latex",
+    "lecture-notes",
+    "slides",
+    "study-guide",
+    "korean",
+    "econometrics"
+  ]
+}

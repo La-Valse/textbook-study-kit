@@ -1,0 +1,35 @@
+\documentclass[12pt,leqno]{amsart}
+\input{slidestyle}
+\renewcommand{\booktitle}{ECONOMETRICS}\renewcommand{\booksource}{Notes on Author, \textit{Title} (Year)}
+\begin{document}
+\cover{1}{Chapter Title}
+\toc{1.1.\quad First Section&\pageref{a}\\1.2.\quad Second Section&\pageref{b}\\Exercises\quad/\quad Summary\quad/\quad References&\pageref{j}}
+\label{a}\sub{1.1}{First Section}
+Say in one plain sentence what the section is about. Then the model:
+\begin{equation}\tag{1.1.1}y_i=\x_i'\bbeta+\eps_i\end{equation}
+\begin{itemize}
+\item One fact per line, with the equation number of the book. \hfill(1.1.2)
+\end{itemize}
+\begin{proposition}[Author, Prop.\ 1.1] Statement.\end{proposition}
+\begin{pff} Short proof.\end{pff}
+\why One or two sentences on why the result holds.
+\n\head{$\star$ An empirical example}
+What was computed, with which data, and the result (Author, Year):
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{l|cc}
+ & estimate & s.e.\\\midrule
+$\hat\beta$ & 0.00 & (0.00)\\\end{tabular}\end{center}
+\n\label{b}\sub{1.2}{Second Section}
+Text.
+\n\label{j}\sect{Exercises}
+\begin{enumerate}
+\item Short question.
+\end{enumerate}
+{\footnotesize\textit{Answers.} (1) Short answer.\par}
+\n\sect{Summary}
+\begin{center}\small\renewcommand{\arraystretch}{1.4}\begin{tabular}{ll}\toprule
+key idea & formula\\\bottomrule\end{tabular}\end{center}
+\n\refs
+Author, A. (Year). ``Title.'' \textit{Journal} 1, 1--10.
+
+\textit{Data.} Source of the data and name of the program.
+\end{document}
