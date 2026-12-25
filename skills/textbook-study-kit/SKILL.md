@@ -25,7 +25,7 @@ description: Turns a textbook the user provides into a black-and-white LaTeX sel
 
 ## 렉쳐노트 (한국어)
 
-`assets/note_template.tex`에서 시작한다(`notestyle.tex`, `mac.tex` 필요).
+[templates.md](references/templates.md)의 노트 양식에서 시작한다(`notestyle.tex`, `mac.tex` 필요).
 
 - 교과서를 한국어로 해설하는 글이다. **교재를 벗어난 심화 내용은 넣지 않는다.** 그런 내용은 슬라이드로 보낸다.
 - "~이다"체로 쓰고, 핵심 용어는 처음 나올 때 굵게 쓰면서 영어를 함께 적는다.
@@ -37,7 +37,7 @@ description: Turns a textbook the user provides into a black-and-white LaTeX sel
 
 ## 슬라이드 (영어)
 
-`assets/slides_template.tex`에서 시작한다(`slidestyle.tex`, `mac.tex` 필요). Beamer를 쓰지 않는다. 가로 판형의 강의 핸드아웃이다.
+[templates.md](references/templates.md)의 슬라이드 양식에서 시작한다(`slidestyle.tex`, `mac.tex` 필요). Beamer를 쓰지 않는다. 가로 판형의 강의 핸드아웃이다.
 
 - 노트보다 쉬운 말로 쓰고, 핵심 수식과 직관을 중심으로 촘촘하게 채운다. 문장은 짧게 쓴다.
 - 구성은 표지, Contents, 본문, Exercises와 짧은 답, Summary 표, References 순서이다.
@@ -48,27 +48,15 @@ description: Turns a textbook the user provides into a black-and-white LaTeX sel
 
 자주 쓰는 명령: `\n`(새 슬라이드), `\n[1.25]`(줄간격을 줄인 새 슬라이드), `\sub{1.1}{Title}`, `\head{제목}`, `\sect{}`, `\pic{너비}{파일}`, `\begin{pff}`, `\why`, `\refs`. 그림은 `fig/`에 둔다. 제목이 물음표로 끝나면 `\sub` 대신 직접 쓴다(마침표가 겹친다).
 
-## 그림
+## 스타일, 컴파일, 확인, 병합
 
-`scripts/plotstyle.py`를 쓴다. 흑백 실선, 점선, 회색으로 구별하고 글씨체를 본문과 맞춘다. 그래프 안의 설명은 짧게 쓴다.
-
-## 컴파일과 확인
-
-작업 폴더에 `assets/`의 `.tex` 파일을 복사하고 그 폴더에서 실행한다. 스크립트의 경로는 이 스킬 폴더 기준이다. `latexmk`, `kotex`, `poppler`, ImageMagick, `pymupdf`가 필요하다. 없으면 사용자에게 알리고 설치하며, 설치할 수 없으면 `.tex` 파일을 주면서 그 사실을 알린다.
-
-- `python3 scripts/build_slides.py Slides_Ch1`: 컴파일하고, 넘친 슬라이드의 줄간격을 자동으로 줄인다. `STILL SPILLING`에 남은 슬라이드는 글을 줄이거나 나눈다. `tex` 파일의 `\n`이 `\n[1.18]`처럼 바뀔 수 있다.
-- `scripts/build_note.sh Note_Ch1`: 노트나 가이드를 컴파일한다.
-- `scripts/sheet.sh Slides_Ch1 1 40`: 여러 쪽을 한 장의 이미지로 만든다. **모든 쪽을 이렇게 열어 본다.**
-
-고칠 것: 다음 쪽으로 넘친 글, 여백을 벗어난 표와 수식(15pt 이상), 한 줄만 남은 쪽, 줄 끝에서 밀려난 수식 번호, 겹친 그림 글자.
-
-## 병합본
-
-`scripts/merge.py config.json`으로 만든다. 설정 형식은 파일 첫머리에 있다. 장과 절마다 책갈피가 생기고 각 장의 차례에 링크가 걸린다. 장별 파일을 고치면 다시 병합한다. 가이드가 쓰는 `pageidx.tex`도 이때 만들어진다.
+- 시작하기 전에 [latex-style.md](references/latex-style.md)의 네 파일을 작업 폴더에 저장한다. 글꼴, 여백, 정리 구조가 모두 여기에서 정해진다.
+- 컴파일, 넘친 슬라이드를 고치는 법, 그림 규칙, 병합, 쪽번호 파일은 [build-and-check.md](references/build-and-check.md)를 따른다.
+- 어떤 도구를 쓰든 **모든 쪽을 이미지로 열어 본 뒤에** 파일을 준다.
 
 ## 학습 가이드 (한국어, 오리엔테이션 느낌)
 
-병합한 **다음에** `assets/guide_template.tex`에서 시작한다(`guidestyle.tex`, `pageidx.tex` 필요). 슬라이드와 같은 디자인이고 30쪽 안팎이다. 다음을 담는다.
+병합한 **다음에** [templates.md](references/templates.md)의 가이드 양식에서 시작한다(`guidestyle.tex`, `pageidx.tex` 필요). 슬라이드와 같은 디자인이고 30쪽 안팎이다. 다음을 담는다.
 
 1. 이 과정에서 얻는 것
 2. 세 파일의 역할과 한 장을 공부하는 순서

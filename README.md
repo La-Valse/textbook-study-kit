@@ -17,18 +17,11 @@ Attach the book (PDF) and ask, for example:
 - "이 교재 1~3장으로 렉쳐노트랑 슬라이드 만들어줘."
 - "Merge everything and write the study guide."
 
-## What it runs
+## What is inside
 
-The skill asks Claude to run the small scripts in `skills/textbook-study-kit/scripts` on files in your working folder:
+The plugin holds instructions only, all in Markdown, with no programs. Claude reads the LaTeX style and templates in `skills/textbook-study-kit/references`, writes the documents in your working folder, compiles them, and checks every page.
 
-| Script | What it does |
-| - | - |
-| `build_slides.py`, `build_note.sh` | compile LaTeX with `latexmk`; the first may tighten line spacing in your `.tex` file |
-| `sheet.sh` | turns PDF pages into one image to check the layout |
-| `merge.py` | merges the PDFs, adds bookmarks and links, writes the page index |
-| `plotstyle.py` | black-and-white plot style for matplotlib |
-
-The scripts send nothing over the network and collect no data. They need a LaTeX distribution with `kotex`, `poppler`, ImageMagick, Python with `pymupdf` and `matplotlib`, and optionally Ghostscript. If something is missing, Claude may offer to install it. Claude may also search the web to check references and look for data.
+It needs a LaTeX distribution with `kotex` and tools that turn PDF pages into images and merge PDFs. If something is missing, Claude tells you first. The plugin itself collects no data and sends nothing. Claude may search the web to check references and look for data.
 
 ## Please note
 
